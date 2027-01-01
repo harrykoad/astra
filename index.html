@@ -1,0 +1,307 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>ASTRA</title>
+<meta name="description" content="Astronomy Suite for Teaching, Research, and Analysis">
+<meta name="author" content="Peeravit Koad">
+<meta name="theme-color" content="#161617">
+<link rel="canonical" href="https://harrykoad.github.io/astra/">
+<link rel="icon" type="image/svg+xml" href="favicon.svg">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="ASTRA">
+<meta property="og:title" content="ASTRA">
+<meta property="og:description" content="Astronomy Suite for Teaching, Research, and Analysis">
+<meta property="og:url" content="https://harrykoad.github.io/astra/">
+<meta property="og:image" content="https://harrykoad.github.io/astra/astra-logo.svg">
+<script type="application/ld+json">
+{
+	"@context": "https://schema.org",
+	"@type": "WebSite",
+	"name": "ASTRA",
+	"url": "https://harrykoad.github.io/astra/",
+	"description": "Astronomy Suite for Teaching, Research, and Analysis",
+	"author": {"@type": "Person", "name": "Peeravit Koad"}
+}
+</script>
+<script src="lib/url.js"></script>
+<script>
+{
+	const query = getURLQuery()
+	const armillaParams = ["lat", "lon", "elev", "date", "time", "refraction", "modal"]
+	if(armillaParams.some(name => query.has(name))) {
+		const destination = new URL("armilla.html", window.location.href)
+		destination.search = query.toString()
+		if(!/^#[?&]/.test(window.location.hash)) destination.hash = window.location.hash
+		window.location.replace(destination.href)
+	}
+}
+</script>
+<style>
+:root {
+	color-scheme: dark;
+	--background: #161617;
+	--panel: #1e1e20;
+	--stroke: #383434;
+	--text: #f5f1ea;
+	--muted: #c3b9b7;
+	--accent: #ff645e;
+	font-family: system-ui, sans-serif;
+}
+* { box-sizing: border-box }
+body {
+	margin: 0;
+	min-height: 100vh;
+	min-height: 100svh;
+	display: grid;
+	grid-template-rows: 1fr auto;
+	isolation: isolate;
+	background: var(--background);
+	color: var(--text);
+}
+.ambient-glow {
+	position: fixed;
+	inset: 0;
+	z-index: -1;
+	overflow: hidden;
+	pointer-events: none;
+}
+.ambient-glow::before {
+	position: absolute;
+	top: 0;
+	left: 0;
+	width: min(160vw, 1680px);
+	height: 980px;
+	content: "";
+	background: radial-gradient(ellipse closest-side, #4b411e, transparent);
+	transform: translate3d(var(--glow-x, 50vw), var(--glow-y, 140px), 0) translate(-50%, -50%);
+	transition: transform .34s ease-out;
+}
+.shell { width: min(1120px, calc(100% - clamp(32px, 5vw, 64px))); margin-inline: auto }
+main.shell {
+	--module-gap: clamp(8px, 2svh, 16px);
+	display: grid;
+	align-content: center;
+	gap: clamp(16px, 5svh, 52px);
+	padding-block: clamp(12px, 4svh, 44px);
+}
+.hero {
+	display: grid;
+	justify-items: center;
+	text-align: center;
+}
+.wordmark {
+	position: relative;
+	--minimum-wordmark-width: calc((100% - 2 * var(--module-gap)) / 3);
+	width: clamp(var(--minimum-wordmark-width), 65svh, min(100%, 535px));
+	aspect-ratio: 1704.277054 / 430.479289;
+	margin: 0;
+	overflow: hidden;
+}
+/* Crop the SVG's transparent padding so the red wordmark aligns with the card. */
+.wordmark img {
+	position: absolute;
+	inset: 50% auto auto 50%;
+	width: 107.510516%;
+	height: auto;
+	transform: translate(-50%, -50%);
+}
+.hero p {
+	margin: clamp(6px, 1.2svh, 12px) 12px 0;
+	color: #fff;
+	font-size: clamp(1.05rem, 2.25vw, 1.45rem);
+	font-weight: 400;
+	letter-spacing: -.025em;
+	text-wrap: balance;
+}
+.modules {
+	display: grid;
+	grid-template-columns: repeat(3, minmax(0, 1fr));
+	gap: var(--module-gap);
+}
+.module {
+	--card-padding: clamp(12px, 2.7svh, 24px);
+	position: relative;
+	display: flex;
+	flex-direction: column;
+	align-items: flex-start;
+	min-height: min(224px, 25svh);
+	padding: var(--card-padding);
+	border: 1px solid var(--stroke);
+	border-radius: 16px;
+	background: linear-gradient(150deg, #282122, var(--panel) 64%);
+	color: inherit;
+	text-decoration: none;
+	transition: transform .18s ease, border-color .18s ease;
+}
+.module:hover { transform: translateY(-3px); border-color: #ad514d }
+.module:focus-visible, .site-footer a:focus-visible {
+	outline: 2px solid var(--accent);
+	outline-offset: 4px;
+}
+.module h2 {
+	margin: clamp(8px, 2svh, 18px) 0 4px;
+	font-size: clamp(1.12rem, 3.5svh, 1.58rem);
+	line-height: 1.2;
+	letter-spacing: -.045em;
+}
+.module p { margin: 0; color: var(--muted); font-size: clamp(.85rem, 2.1svh, 1rem); line-height: 1.45; max-width: 27ch }
+.module-arrow {
+	position: absolute;
+	top: var(--card-padding);
+	right: var(--card-padding);
+	font-size: 1.35rem;
+	line-height: 1;
+	color: var(--accent);
+}
+.module-mark {
+	display: grid;
+	place-items: center;
+	width: clamp(34px, 6svh, 46px);
+	aspect-ratio: 1;
+	border-radius: 11px;
+	background: #442728;
+	color: var(--accent);
+}
+.module-mark::before, .module-mark::after { content: ""; grid-area: 1 / 1 }
+.mark-sphere::before { width: 22px; height: 22px; border: 1px solid; border-radius: 50% }
+.mark-sphere::after {
+	width: 29px;
+	height: 10px;
+	border: 1px solid;
+	border-radius: 50%;
+	transform: rotate(-33deg);
+}
+.mark-alignment::before {
+	width: 23px;
+	height: 23px;
+	border: 1px solid;
+	border-radius: 50%;
+	background: linear-gradient(transparent 47%, currentColor 48% 52%, transparent 53%);
+}
+.mark-alignment::after {
+	width: 15px;
+	height: 1px;
+	background: currentColor;
+	transform-origin: 0 50%;
+	transform: translateX(50%) rotate(-48deg);
+}
+.mark-tide::before, .mark-tide::after {
+	width: 28px;
+	height: 6px;
+	background: radial-gradient(ellipse at bottom, transparent 56%, currentColor 61% 69%, transparent 75%) left / 50% 100% repeat-x;
+	transform: translateY(-3px);
+}
+.mark-tide::after { transform: translateY(4px) }
+.site-footer {
+	padding-block: clamp(8px, 2.25svh, 22px);
+	display: flex;
+	flex-wrap: wrap;
+	gap: 5px 24px;
+	justify-content: space-between;
+	border-top: 1px solid var(--stroke);
+	color: var(--muted);
+	font-size: clamp(.7rem, 2.2svh, .85rem);
+}
+.site-footer a { color: inherit; text-underline-offset: 4px }
+.site-footer a:hover { color: var(--text) }
+@media (max-width: 740px) {
+	.site-footer { justify-content: center; text-align: center }
+}
+@media (max-width: 740px) and (min-height: 461px), (max-width: 459px) {
+	.shell { width: min(480px, calc(100% - 32px)) }
+	main.shell { gap: clamp(12px, 4svh, 32px) }
+	.wordmark { width: 100% }
+	.modules { grid-template-columns: 1fr }
+	.module {
+		--card-padding: clamp(8px, 1.75svh, 18px);
+		min-height: 0;
+		padding-inline: clamp(52px, 10vw, 66px) 34px;
+	}
+	.module-mark { position: absolute; left: 10px; top: var(--card-padding); width: clamp(32px, 5svh, 42px) }
+	.module h2 { margin-top: 0; font-size: clamp(1.1rem, 3.25svh, 1.4rem) }
+	.module p { max-width: none; font-size: clamp(.8rem, 2.15svh, 1rem); line-height: 1.35 }
+	.module-arrow { right: 12px }
+}
+@media (max-height: 520px) {
+	main.shell { gap: clamp(10px, 2.5svh, 16px); padding-block: 8px }
+	.hero p { font-size: .95rem }
+}
+@media (min-width: 460px) and (max-width: 600px) and (max-height: 460px) {
+	main.shell { padding-block: 6px }
+	.wordmark { width: max(var(--minimum-wordmark-width), 52svh) }
+	.module { --card-padding: 10px }
+	.module p { font-size: .8rem; line-height: 1.35 }
+}
+@media (prefers-reduced-motion: reduce) {
+	.ambient-glow::before { transition: none }
+	.module { transition: none }
+	.module:hover { transform: none }
+}
+</style>
+</head>
+<body>
+<div class="ambient-glow" aria-hidden="true"></div>
+<main class="shell">
+	<header class="hero">
+		<h1 class="wordmark"><img src="astra-logo.svg" width="1832" height="558" alt="ASTRA"></h1>
+		<p>Astronomy Suite for Teaching, Research, and Analysis</p>
+	</header>
+	<nav class="modules" aria-label="Astronomy modules">
+		<a class="module" href="armilla.html" target="_blank" rel="noopener">
+			<span class="module-mark mark-sphere" aria-hidden="true"></span>
+			<span class="module-arrow" aria-hidden="true">&rarr;</span>
+			<h2>Armilla</h2>
+			<p>Explore the celestial sphere from a chosen location, date, and time.</p>
+		</a>
+		<a class="module" href="astrolabe.html" target="_blank" rel="noopener">
+			<span class="module-mark mark-alignment" aria-hidden="true"></span>
+			<span class="module-arrow" aria-hidden="true">&rarr;</span>
+			<h2>Astrolabe</h2>
+			<p>Compare historical stellar rising and setting directions with site alignments.</p>
+		</a>
+		<a class="module" href="astrotide.html" target="_blank" rel="noopener">
+			<span class="module-mark mark-tide" aria-hidden="true"></span>
+			<span class="module-arrow" aria-hidden="true">&rarr;</span>
+			<h2>Astrotide</h2>
+			<p>Model sea level at tide-gauge stations from astronomical forcing.</p>
+		</a>
+	</nav>
+</main>
+<footer class="site-footer shell">
+	<span>&copy; 2026&ndash;<span id="copyrightYear">2026</span> Peeravit Koad &middot; Walailak University, Thailand</span>
+	<span>Source on GitHub <a href="https://github.com/harrykoad/astra" target="_blank" rel="noopener">github.com/harrykoad/astra</a>.</span>
+</footer>
+<script>
+{
+	document.getElementById("copyrightYear").textContent = new Date().getUTCFullYear()
+	const glow = document.querySelector(".ambient-glow")
+	const reduceMotion = matchMedia("(prefers-reduced-motion: reduce)")
+	function moveGlow(x, y) {
+		if(reduceMotion.matches) return
+		glow.style.setProperty("--glow-x", x + "px")
+		glow.style.setProperty("--glow-y", y + "px")
+	}
+	function resetGlow() {
+		glow.style.removeProperty("--glow-x")
+		glow.style.removeProperty("--glow-y")
+	}
+	function followPointer(event) {
+		if(event.isPrimary) moveGlow(event.clientX, event.clientY)
+	}
+	window.addEventListener("pointerdown", followPointer, {passive: true})
+	window.addEventListener("pointermove", followPointer, {passive: true})
+	window.addEventListener("touchmove", event => {
+		if(event.touches.length !== 1) return
+		const finger = event.touches[0]
+		moveGlow(finger.clientX, finger.clientY)
+	}, {passive: true})
+	document.documentElement.addEventListener("pointerleave", event => {
+		if(event.pointerType !== "touch") resetGlow()
+	})
+	reduceMotion.addEventListener("change", resetGlow)
+}
+</script>
+</body>
+</html>

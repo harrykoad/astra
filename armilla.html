@@ -1,0 +1,367 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+<title>ASTRA | Armilla</title>
+<meta name="description" content="An interactive educational tool for visualizing the celestial sphere and understanding astronomical coordinate systems.">
+<meta name="author" content="Peeravit Koad">
+<meta name="robots" content="index, follow, max-image-preview:large">
+<link rel="canonical" href="https://harrykoad.github.io/astra/armilla.html">
+<link rel="icon" type="image/svg+xml" href="favicon.svg">
+<meta property="fb:app_id" content="3142284059314999">
+<meta property="og:locale" content="en_US">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="ASTRA | Armilla">
+<meta property="og:title" content="ASTRA | Armilla">
+<meta property="og:description" content="An interactive educational tool for visualizing the celestial sphere and understanding astronomical coordinate systems.">
+<meta property="og:image" content="https://raw.githubusercontent.com/harrykoad/astra/refs/heads/main/preview.png">
+<meta property="og:image:alt" content="ASTRA | Armilla">
+<meta property="og:url" content="https://harrykoad.github.io/astra/armilla.html">
+<meta name="twitter:card" content="summary">
+<meta name="twitter:title" content="ASTRA | Armilla">
+<meta name="twitter:description" content="An interactive educational tool for visualizing the celestial sphere and understanding astronomical coordinate systems.">
+<meta name="twitter:image" content="https://raw.githubusercontent.com/harrykoad/astra/refs/heads/main/preview.png">
+<meta name="copyright" content="© Peeravit Koad. Walailak University, Nakhon Si Thammarat, THAILAND.">
+<script type="application/ld+json">
+{
+	"@context": "https://schema.org",
+	"@type": "WebApplication",
+	"name": "ASTRA | Armilla",
+	"url": "https://harrykoad.github.io/astra/armilla.html",
+	"description": "An interactive educational tool for visualizing the celestial sphere and understanding astronomical coordinate systems.",
+	"applicationCategory": "EducationalApplication",
+	"operatingSystem": "Any",
+	"browserRequirements": "Requires JavaScript and an HTML5-compatible web browser.",
+	"isAccessibleForFree": true,
+	"image": "https://raw.githubusercontent.com/harrykoad/astra/refs/heads/main/preview.png",
+	"isPartOf": {
+		"@type": "WebSite",
+		"name": "Astra",
+		"url": "https://harrykoad.github.io/astra/"
+	},
+	"author": {
+		"@type": "Person",
+		"name": "Peeravit Koad",
+		"affiliation": {
+			"@type": "CollegeOrUniversity",
+			"name": "Walailak University"
+		}
+	}
+}
+</script>
+<style>
+body{--field-background: #3b3b3b; --field-color: white; --form-accent: white;
+	--form-accent-contrast: black; --range-track: #555; color-scheme: dark;
+	font-family: sans-serif; margin: 0px; overflow: hidden; touch-action: none}
+body[data-theme="light"]{--field-background: #efefef; --field-color: black;
+	--form-accent: black; --form-accent-contrast: white; --range-track: #d8d8d8;
+	color-scheme: light}
+canvas{cursor: grab; display: block; touch-action: none}
+canvas:active{cursor: grabbing}
+#leftPanel, #rightPanel{color: white; cursor: grab; font-size: 12px; max-height: calc(100vh - 20px);
+	overflow-x: hidden; overflow-y: auto; position: absolute; top: 10px; width: 200px; scrollbar-width: none;
+	user-select: none; -moz-user-select: none; -ms-user-select: none; -webkit-user-select: none;
+	-ms-overflow-style: none}
+#leftPanel::-webkit-scrollbar, #rightPanel::-webkit-scrollbar {display: none}
+#leftPanel input[type="checkbox"], #rightPanel input[type="checkbox"] {cursor: pointer}
+#leftPanel{left: 10px}
+#rightPanel{right: 10px}
+.panelScrollButton{background: #efefef; border: 2px solid gray; border-radius: 50%; color: black;
+	cursor: pointer; display: none; font-size: 14px; font-weight: bold; height: 32px; padding: 0px; position: fixed;
+	width: 32px; z-index: 1000}
+#leftPanelScrollUp, #leftPanelScrollDown{left: 110px; transform: translateX(-50%)}
+#rightPanelScrollUp, #rightPanelScrollDown{right: 110px; transform: translateX(50%)}
+#leftPanelScrollUp, #rightPanelScrollUp{top: 10px}
+#leftPanelScrollDown, #rightPanelScrollDown{bottom: 10px}
+.box{background: black; border-radius: 10px; border: 1px solid gray; margin-bottom: 10px; padding: 8px}
+.columns{column-gap: 0px; display: grid; grid-template-columns: 50% 50%; margin-top: 2px}
+#leftPanel .columns{grid-template-columns: 47.5% 52.5% !important}
+.columns > span{align-items: center; display: flex; margin-top: 2px}
+.row{align-items: center; display: flex; justify-content: flex-start; margin-top: 2px}
+.buttonRow{margin-top: 8px}
+.dropdownRow{column-gap: 8px; display: grid; grid-template-columns: auto 1fr}
+.dropdownRow select{box-sizing: border-box; text-align: center; text-align-last: center; width: 100%}
+#orientationDropdown, #viewModeDropdown{background: var(--field-background); border-radius: 5px;
+	border: 1px solid gray; color: var(--field-color); font-size: 12px; padding: 2px 4px}
+.colorLegend{border-radius: 50%; border: 1.5px solid white; display: inline-block; height: 12.5px;
+	margin-bottom: 5px; margin-right: 5px; vertical-align: middle; width: 12.5px}
+.horizontalLine{border-top: 1px solid gray; display: block; height: 0px; margin: 7px 0; width: 100%}
+.modal .horizontalLine{margin-bottom: 10px; margin-top: 10px}
+input[type="checkbox"], input[type="radio"]{accent-color: var(--form-accent)}
+input[type="range"]{-webkit-appearance: none; appearance: none;
+	background: linear-gradient(to right, var(--form-accent) 0%, var(--form-accent) var(--range-progress),
+		var(--range-track) var(--range-progress), var(--range-track) 100%) center / 100% 6px no-repeat;
+	color: var(--form-accent); cursor: pointer; height: 15px; width: 100%}
+input[type="range"]::-webkit-slider-runnable-track{background: transparent; border: 1px solid gray;
+	border-radius: 5px; height: 6px}
+input[type="range"]::-webkit-slider-thumb{-webkit-appearance: none; appearance: none;
+	background: var(--form-accent); border: 1px solid var(--form-accent); border-radius: 50%;
+	height: 14px; margin-top: -5px; width: 14px}
+input[type="range"]::-moz-range-track{background: transparent; border: 1px solid gray;
+	border-radius: 5px; height: 4px}
+input[type="range"]::-moz-range-progress{background: transparent; height: 4px}
+input[type="range"]::-moz-range-thumb{background: var(--form-accent); border: 1px solid var(--form-accent);
+	border-radius: 50%; height: 14px; width: 14px}
+.sliderContainer{display: flex; flex-direction: column}
+.sliderMarks{color: gray; display: flex; font-size: 10px; height: 10px; justify-content: space-between}
+.shortButton, .setButton{background: #efefef; border-radius: 6px; border: 1px solid gray; color: black;
+	cursor: pointer; font-size: 10pt; font-weight: bold; height: 24px; padding: 0px; text-align: center; width: 70px}
+.longButton{background: #efefef; border-radius: 6px; border: 1px solid gray; color: black;
+	cursor: pointer; font-size: 10pt; font-weight: bold; height: 24px; padding: 0px; text-align: center; width: 70px}
+.modalBackground{align-items: center; background: rgba(255, 255, 255, 0.5); color: white; display: none;
+	height: 100%; justify-content: center; left: 0px; position: fixed; top: 0px; width: 100%; z-index: 10000}
+.modal{background: black; border-radius: 10px; border: 1px solid gray; color: white;
+	font-size: 12px; padding: 10px; text-align: center; user-select: none;
+	-webkit-user-select: none; -moz-user-select: none; -ms-user-select: none}
+.modalRight{border-left: 1px solid gray; padding-left: 10px; width: 360px}
+.textInput {background: var(--field-background); border: 1px solid gray; border-radius: 5px;
+	color: var(--field-color); font-size: 12px; padding: 2px 4px; text-align: center}
+.panelFooter, .panelFooter a{color: gray}
+.panelFooter{font-size: 12px; margin: 5px 0px; text-align: center}
+</style>
+</head>
+
+<body>
+
+<div id="leftPanel">
+
+<div class="box">
+	<div class="columns">
+		<div class="row"><input type="checkbox" id="milkyWayCheckbox" checked>&nbsp;Milky Way</div>
+		<div class="row"><input type="checkbox" id="zodiacCheckbox" checked>&nbsp;Zodiac</div>
+		<div class="row"><input type="checkbox" id="starsCheckbox" checked>&nbsp;Stars</div>
+		<div class="row" style="font-size: 11.5px"><input type="checkbox" id="constellationsCheckbox" checked>&nbsp;Constellations</div>
+		<div class="row"><input type="checkbox" id="starNamesCheckbox">&nbsp;S. Names</div>
+		<div class="row"><input type="checkbox" id="constellationNamesCheckbox">&nbsp;C. Names</div>
+	</div>
+	<div class="row"><input type="checkbox" id="seasonalTrianglesCheckbox">&nbsp;Summer/Winter Triangles</div>
+	<div class="row"><input type="checkbox" id="properMotionCheckbox" checked>&nbsp;Proper Motion</div>
+</div>
+
+<div class="box">
+	<div class="columns">
+		<div class="row"><input type="checkbox" id="sunCheckbox" checked>&nbsp;Sun</div>
+		<div class="row"><input type="checkbox" id="planetsCheckbox">&nbsp;Planets</div>
+		<div class="row"><input type="checkbox" id="moonCheckbox" checked>&nbsp;Moon</div>
+		<div class="row"><input type="checkbox" id="moonsOrbitCheckbox">&nbsp;Moon's Orbit</div>
+	</div>
+	<div class="row" style="white-space: nowrap"><input type="checkbox" id="eclipsesCheckbox">&nbsp;Umbra/Penumbra Sections</div>
+</div>
+
+<div class="box">
+	<span class="colorLegend" id="horizontalLegend"></span><b>Horizontal System</b>
+	<div class="columns">
+		<div class="row"><input type="checkbox" id="horizonCheckbox" checked>&nbsp;Horizon</div>
+		<div class="row"><input type="checkbox" id="horizontalMeridianCheckbox">&nbsp;0° Meridian</div>
+		<div class="row"><input type="checkbox" id="horizontalAxesCheckbox" checked>&nbsp;Axes</div>
+		<div class="row"><input type="checkbox" id="horizontalGraticuleCheckbox" checked>&nbsp;Graticule</div>
+	</div>
+	<div class="row"><input type="checkbox" id="observerMeridianCheckbox">&nbsp;Observer's Meridian</div>
+	<span class="horizontalLine"></span>
+	<div class="columns">
+		<div class="row"><input type="checkbox" id="refractionCheckbox" checked>&nbsp;Refraction</div>
+		<div class="row"><input type="checkbox" id="rainbowCheckbox">&nbsp;Rainbow</div>
+		<div class="row"><input type="checkbox" id="analemmaCheckbox">&nbsp;Analemma</div>
+		<div class="row"><input type="checkbox" id="haloCheckbox">&nbsp;Halos</div>
+	</div>
+</div>
+
+<div class="box">
+	<span class="colorLegend" id="equatorialLegend"></span><b>Equatorial System</b>
+	<div class="columns">
+		<div class="row"><input type="checkbox" id="equatorCheckbox" checked>&nbsp;Equator</div>
+		<div class="row"><input type="checkbox" id="equatorialMeridianCheckbox">&nbsp;0ʰ Meridian</div>
+		<div class="row"><input type="checkbox" id="equatorialAxesCheckbox" checked>&nbsp;Axes</div>
+		<div class="row"><input type="checkbox" id="equatorialGraticuleCheckbox">&nbsp;Graticule</div>
+	</div>
+	<div class="row"><input type="checkbox" id="circumpolarCirclesCheckbox">&nbsp;Circumpolar Circles</div>
+</div>
+
+<div class="box">
+	<span class="colorLegend" id="eclipticLegend"></span><b>Ecliptic System (Nirāyana)</b>
+	<div class="columns">
+		<div class="row"><input type="checkbox" id="eclipticCheckbox" checked>&nbsp;Ecliptic</div>
+		<div class="row"><input type="checkbox" id="eclipticMeridianCheckbox">&nbsp;0° Meridian</div>
+		<div class="row"><input type="checkbox" id="eclipticAxesCheckbox" checked>&nbsp;Axes</div>
+		<div class="row"><input type="checkbox" id="eclipticGraticuleCheckbox">&nbsp;Graticule</div>
+	</div>
+	<div class="columns">
+		<div class="row"><input type="checkbox" id="naksatrasCheckbox">&nbsp;Nakṣatras</div>
+		<div class="row"><input type="checkbox" id="naksatraNamesCheckbox">&nbsp;N. Names</div>
+	</div>
+	<div class="row"><input type="checkbox" id="precessionCirclesCheckbox">&nbsp;Precession Circles</div>
+</div>
+
+<div class="box">
+	<div class="row dropdownRow"><span>View Mode</span>
+		<select id="viewModeDropdown" style="background: #3b3b3b; color: white; cursor: pointer">
+			<option value="armillarium" selected>Armillarium</option>
+			<option value="planetarium">Planetarium</option>
+		</select>
+	</div>
+	<div class="row dropdownRow"><span>Orientation</span>
+		<select id="orientationDropdown" style="background: #3b3b3b; color: white; cursor: pointer">
+			<option value="horizontal" selected>Horizontal</option>
+			<option value="equatorial">Equatorial</option>
+			<option value="ecliptic">Ecliptic</option>
+		</select>
+	</div>
+	<div class="row"><input type="checkbox" id="darkThemeCheckbox" checked>&nbsp;Black Background</div>
+	<div class="row"><input type="checkbox" id="surfaceCheckbox" checked>&nbsp;<span id="surfaceLabel">Celestial Sphere</span></div>
+	<div class="row"><input type="checkbox" id="drawCheckbox">&nbsp;Draw (Disable Movement)</div>
+</div>
+
+</div>
+
+<div id="rightPanel">
+
+<div class="box">
+	<div class="row">Latitude:&nbsp;<span id="latitudeValue">8.64° N</span></div>
+	<input type="range" id="latitudeSlider" min="-90" max="90" step="0.01" value="8.64" data-coarse-step="1">
+	<div class="sliderMarks" id="latitudeMarks"><span>90° S</span><span>0°</span><span>90° N</span></div>
+	<span class="horizontalLine"></span>
+	<div class="row">Longitude:&nbsp;<span id="longitudeValue">99.90° E</span></div>
+	<input type="range" id="longitudeSlider" min="-180" max="180" step="0.01" value="99.90" data-coarse-step="1">
+	<div class="sliderMarks" id="longitudeMarks"><span>180° W</span><span>0°</span><span>180° E</span></div>
+	<span class="horizontalLine"></span>
+	<div class="row">Elevation:&nbsp;<span id="elevationValue">0 m (Hor. 0.00°)</span></div>
+	<input type="range" id="elevationSlider" min="0" max="10000" step="1" value="0" data-coarse-step="100">
+	<div class="sliderMarks"><span>0 m</span><span>10,000 m</span></div>
+	<div class="row buttonRow">
+		<button id="hereButton" class="shortButton">Here</button>
+		<button id="setLatLonButton" class="setButton" style="margin-left: auto">Set</button>
+	</div>
+</div>
+
+<div class="box">
+	<div class="row">Year (Gregorian):&nbsp;<span id="yearValue">N/A</span></div>
+	<input type="range" id="yearSlider" min="-4999" max="5000" step="1" value="2000" data-coarse-step="100">
+	<div class="sliderMarks"><span>5000 BC</span><span>1 BC | AD 1</span><span>AD 5000</span></div>
+	<span class="horizontalLine"></span>
+	<div class="row">Month & Day:&nbsp;<span id="monthDayValue">N/A</span>&nbsp;(<span id="dayOfWeekValue">N/A</span>)</div>
+	<input type="range" id="dayOfYearSlider" min="1" max="365" step="1" value="1" data-coarse-unit="month">
+	<div class="sliderMarks"><span>Jan 1</span><span>Dec 31</span></div>
+	<span class="horizontalLine"></span>
+	<div class="row">Local Time:&nbsp;<span id="timeValue">N/A</span>&nbsp;(<span id="timeZoneValue">UTC+07</span>)</div>
+	<input type="range" id="timeSlider" min="0" max="359.75" step="0.25" value="180" data-coarse-step="15">
+	<div class="sliderMarks"><span>00:00</span><span>12:00</span><span>23:59</span></div>
+	<div class="row buttonRow">
+		<button id="nowButton" class="shortButton">Now</button>
+		<button id="setDateTimeButton" class="setButton" style="margin-left: auto">Set</button>
+	</div>
+</div>
+
+<div class="box">
+	<div class="columns" style="grid-template-columns: 50% 50%">
+		<div class="row" style="margin-left: auto">Azimuth:&nbsp;</div><span id="azimuthValue">N/A</span>
+		<div class="row" style="margin-left: auto">Altitude:&nbsp;</div><span id="altitudeValue">N/A</span>
+	</div>
+	<span class="horizontalLine"></span>
+	<div class="columns" style="grid-template-columns: 50% 50%">
+		<div class="row" style="margin-left: auto">Right Asc.:&nbsp;</div><span id="rightAscensionValue">N/A</span>
+		<div class="row" style="margin-left: auto">Declination:&nbsp;</div><span id="declinationValue">N/A</span>
+	</div>
+	<span class="horizontalLine"></span>
+	<div class="columns" style="grid-template-columns: 50% 50%">
+		<div class="row" style="margin-left: auto">Ecliptic Lon.:&nbsp;</div><span id="eclipticLongitudeValue">N/A</span>
+		<div class="row" style="margin-left: auto">Ecliptic Lat.:&nbsp;</div><span id="eclipticLatitudeValue">N/A</span>
+	</div>
+</div>
+
+<div class="box">
+	<div class="columns" style="grid-template-columns: 50% 50%">
+		<div class="row" style="margin-left: auto">Julian Day:&nbsp;</div><span id="julianDayValue">N/A</span>
+		<div class="row" style="margin-left: auto">Sidereal Time:&nbsp;</div><span id="siderealValue">N/A</span>
+	</div>
+	<span class="horizontalLine"></span>
+	<div class="columns" style="grid-template-columns: 50% 50%">
+		<div class="row" style="margin-left: auto">Ayanāṃśa:&nbsp;</div><span id="ayanamsaValue">N/A</span>
+		<div class="row" style="margin-left: auto">Obliquity:&nbsp;</div><span id="obliquityValue">N/A</span>
+	</div>
+</div>
+
+<div class="panelFooter" id="copyrightFooter"></div>
+<div class="panelFooter">Armilla is part of <a href="index.html">ASTRA</a>.<br>Source on GitHub
+	<a href="https://github.com/harrykoad/astra" target="_blank" rel="noopener">github.com/harrykoad/astra</a>.
+</div>
+
+</div>
+
+<button id="leftPanelScrollUp" class="panelScrollButton" type="button" aria-label="Scroll left panel up">▲</button>
+<button id="leftPanelScrollDown" class="panelScrollButton" type="button" aria-label="Scroll left panel down">▼</button>
+<button id="rightPanelScrollUp" class="panelScrollButton" type="button" aria-label="Scroll right panel up">▲</button>
+<button id="rightPanelScrollDown" class="panelScrollButton" type="button" aria-label="Scroll right panel down">▼</button>
+
+<div id="modalBackground" class="modalBackground">
+	<div class="modal">
+		<div class="columns" style="column-gap: 10px; grid-template-columns: auto auto">
+			<canvas id="horaryChart" width="320" height="320" style="cursor: crosshair"></canvas>
+			<div class="modalRight">
+				<canvas id="lunarChart" width="360" height="80" style="cursor: default; margin-bottom: 5px"></canvas>
+				<canvas id="modalWorldMap" width="360" height="180" style="border: 1px solid gray; cursor: crosshair; margin-bottom: 10px; margin-top: 5px"></canvas>
+				<div class="row" style="display: grid; grid-template-columns: auto 1fr auto; margin-bottom: 5px; width: 100%">
+					<div style="align-items: center; display: flex; justify-self: start; white-space: nowrap">
+						Lat.:&nbsp;<input type="text" id="modalLatitudeInput" class="textInput" value="N/A" style="width: 40px">&nbsp;°
+					</div>
+					<div style="align-items: center; display: flex; justify-self: center; white-space: nowrap">
+						Lon.:&nbsp;<input type="text" id="modalLongitudeInput" class="textInput" value="N/A" style="width: 45px">&nbsp;°
+					</div>
+					<div style="align-items: center; display: flex; justify-self: end; white-space: nowrap">
+						Elv.:&nbsp;<input type="text" id="modalElevationInput" class="textInput" value="N/A" style="width: 40px">&nbsp;m&nbsp;(Hor.&nbsp;<span id="modalHorizonValue">0.00°</span>)
+					</div>
+				</div>
+				<span class="horizontalLine"></span>
+				<div class="row" style="display: grid; grid-template-columns: auto 1fr auto; margin-bottom: 5px; margin-top: 5px; width: 100%">
+					<div style="align-items: center; display: flex; justify-self: start; white-space: nowrap">Year:&nbsp;
+						<input type="radio" id="modalEraAD" name="modalEra" value="AD" checked>AD&nbsp;
+						<input type="text" id="modalYearInput" class="textInput" value="N/A" style="width: 40px">
+						<input type="radio" id="modalEraBC" name="modalEra" value="BC">BC
+					</div>
+					<div style="align-items: center; display: flex; justify-self: center; white-space: nowrap">
+						Month:&nbsp;<input type="text" id="modalMonthInput" class="textInput" value="N/A" style="width: 20px">
+					</div>
+					<div style="align-items: center; display: flex; justify-self: end; white-space: nowrap">
+						Day:&nbsp;<input type="text" id="modalDayInput" class="textInput" value="N/A" style="width: 20px">&nbsp;(<span id="modalDayOfWeekValue" style="display: inline-block; text-align: center; width: 25px">N/A</span>)
+					</div>
+				</div>
+				<div class="row" style="display: grid; grid-template-columns: auto 1fr auto; margin-bottom: 15px; width: 100%">
+					<div style="align-items: center; display: flex; justify-self: start; white-space: nowrap">
+						Local Time:&nbsp;<input type="text" id="modalHourInput" class="textInput" value="N/A" style="width: 20px">
+						&nbsp;:&nbsp;<input type="text" id="modalMinuteInput" class="textInput" value="N/A" style="width: 20px">&nbsp;(<span id="modalTimeZoneInput"></span>)
+					</div>
+					<div style="align-items: center; display: flex; grid-column: 3; justify-self: end; white-space: nowrap">
+						Julian Day:&nbsp;<input type="text" id="modalJulianDayInput" class="textInput" value="N/A" style="width: 90px">
+					</div>
+				</div>
+				<div style="display: flex; justify-content: center">
+					<button id="modalSetButton" class="longButton">OK</button>&nbsp;&nbsp;&nbsp;
+					<button id="modalCancelButton" class="longButton">Cancel</button>
+				</div>
+			</div>
+		</div>
+	</div>
+</div>
+
+<canvas id="sky"></canvas>
+
+<script src="lib/state.js"></script>
+<script src="lib/math.js"></script>
+<script src="lib/coord.js"></script>
+<script src="lib/url.js"></script>
+<script src="lib/data.js"></script>
+<script src="lib/astro.js"></script>
+<script src="armilla/coord.js"></script>
+<script src="armilla/url.js"></script>
+<script src="armilla/draw.js"></script>
+<script src="lib/sphere.js"></script>
+<script src="armilla/sphere.js"></script>
+<script src="lib/modal.js"></script>
+<script src="lib/event.js"></script>
+<script src="armilla/event.js"></script>
+<script>
+UI.copyrightFooter.innerHTML = "\u00a9 2026\u2013" + new Date().getUTCFullYear() + " Peeravit Koad<br>Walailak University, Thailand."
+</script>
+
+</body>
+</html>

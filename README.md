@@ -1,12 +1,14 @@
-# The Armilla Project
+# Astra
 
-The Armilla Project combines three complementary browser-based astronomical modules:
+Astra combines three complementary browser-based astronomical modules:
 
 - **Armilla** is an interactive celestial sphere for astronomy education and visual exploration.
 - **Astrolabe** is an analytical tool for exploratory archaeoastronomical research.
 - **Astrotide** predicts station-specific sea level from astronomical forcing and displays the underlying forcing time series.
 
 All three modules run locally in a modern web browser and can be hosted as a static website. No server-side runtime is required for normal use.
+
+[Open Astra](https://harrykoad.github.io/astra/)
 
 ## Armilla for Astronomical Education
 
@@ -19,7 +21,7 @@ Draw mode allows annotations to be added directly to the celestial-sphere view. 
 Armilla can support lessons on local sidereal time, obliquity, precession, ayanāṃśa, topocentric observation, lunar nodes, eclipses, analemmas, atmospheric halo geometry, rainbow geometry, and coordinate graticules.
 
 ```text
-https://harrykoad.github.io/armilla/
+https://harrykoad.github.io/astra/armilla.html
 ```
 
 ## Astrolabe for Archaeoastronomical Research
@@ -31,7 +33,7 @@ The module estimates possible alignment-year ranges and approximate event dates.
 Astrolabe identifies astronomical possibilities, not archaeological conclusions. A correspondence between a structure's orientation and an astronomical direction does not by itself demonstrate intentional alignment. Interpretation also requires reliable field measurements, local horizon data, chronological evidence, cultural context, atmospheric-refraction considerations, and independent ephemeris verification.
 
 ```text
-https://harrykoad.github.io/armilla/astrolabe.html
+https://harrykoad.github.io/astra/astrolabe.html
 ```
 
 ## Astrotide for Astronomical Sea Level Prediction
@@ -45,7 +47,7 @@ The sea level graph includes the station model's prediction, local minima and ma
 Astrotide is experimental. Historical records differ among stations in duration, continuity, quality, and recency, so predictions may be unreliable. The predictions must not be used for navigation, hazard response, engineering, or other safety-critical decisions.
 
 ```text
-https://harrykoad.github.io/armilla/astrotide.html
+https://harrykoad.github.io/astra/astrotide.html
 ```
 
 ## Astronomical Basis
@@ -67,18 +69,32 @@ The web application is built with HTML, CSS, JavaScript, and the HTML5 Canvas AP
 Astrotide station metadata and fitted prediction models are JavaScript assets so that the module works from static hosting and when opened locally without fetching JSON. A station's model file is loaded only when needed.
 
 ```text
-armilla/
-├── index.html                    # Armilla celestial-sphere module
+Astra/
+├── index.html                    # Astra homepage and module links
+├── armilla.html                  # Armilla celestial-sphere module
+├── astra-logo.svg                # Vector wordmark for the homepage
+├── astra-logo.png                # Raster wordmark for social previews
+├── astra-logo.pdf                # Padded vector wordmark for print
 ├── astrolabe.html                # Historical stellar-orientation analysis
 ├── astrotide.html                # Astronomical sea level prediction module
-├── astro.js                      # Stellar, solar-system, lunar, and observer calculations
-├── coord.js                      # Time, refraction, horizon, and coordinate calculations
-├── draw.js                       # Celestial-sphere projection and rendering
-├── event.js                      # Armilla interactions and controls
-├── math.js                       # Numerical, vector, matrix, angle, and formatting utilities
-├── modal.js                      # Shared date, time, location, and supplementary diagrams
-├── sphere.js                     # Celestial-sphere objects and overlays
-├── state.js                      # Shared state, defaults, colors, and display settings
+├── armilla/                      # Armilla viewer and controls
+│   ├── coord.js                  # Viewer state and screen coordinates
+│   ├── draw.js                   # Celestial-sphere renderer
+│   ├── event.js                  # Viewer controls and startup
+│   ├── sphere.js                 # Sky overlays
+│   └── url.js                    # Viewer URL settings
+├── astrolabe/
+│   └── astrolabe.js              # Astrolabe analysis and charts
+├── lib/                          # Scripts shared across pages
+│   ├── astro.js                  # Stellar, solar-system, lunar, and observer calculations
+│   ├── coord.js                  # Time, refraction, horizon, and coordinate calculations
+│   ├── data.js                   # Stellar catalog and shared astronomy data
+│   ├── event.js                  # Shared numeric input helpers
+│   ├── math.js                   # Numerical, vector, matrix, and formatting utilities
+│   ├── modal.js                  # Date, time, location, and supplementary diagrams
+│   ├── sphere.js                 # Shared spherical geometry
+│   ├── state.js                  # Shared state, defaults, colors, and display settings
+│   └── url.js                    # Shared URL parameter parsing
 └── astrotide/
     ├── astrotide.js              # Astrotide interface, forcing, model loading, and plots
     ├── metadata.js               # Browser-readable station metadata
