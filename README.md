@@ -46,21 +46,21 @@ Astrotide is experimental. Historical records differ among stations in duration,
 
 ## Astronomical Basis
 
-The project is based on spherical astronomy, positional astronomy, and traditional sidereal sky reckoning. Calendar date and civil time are converted to Julian Day and Julian Century relative to J2000.0. These values provide the time arguments for sidereal time, obliquity, ayanāṃśa, solar-system positions, and other astronomical computations.
+ASTRA is based on spherical astronomy, positional astronomy, and traditional sidereal sky reckoning. Calendar date and civil time are converted to Julian Day and Julian Century relative to J2000.0. These values provide the time arguments for sidereal time, obliquity, ayanāṃśa, solar-system positions, and other astronomical computations.
 
-Armilla connects horizontal, equatorial, nirāyaṇa ecliptic, and galactic coordinate systems through vector and matrix transformations. The transformations account for observer latitude and longitude, local sidereal time, Earth's axial tilt, and sidereal offset.
+ASTRA connects horizontal, equatorial, nirāyaṇa ecliptic, and galactic coordinate systems through vector and matrix transformations. The transformations account for observer latitude and longitude, local sidereal time, Earth's axial tilt, and sidereal offset.
 
-The project defines the First Point of Aries as fixed to the position of the vernal equinox at the J500.0 epoch, then applies an ayanāṃśa correction to relate tropical and nirāyaṇa longitude. Long-term precession and catalogued stellar proper motions are included where relevant. The negligibly small nutation term is not included.
+ASTRA defines the First Point of Aries as fixed to the position of the vernal equinox at the J500.0 epoch, then applies an ayanāṃśa correction to relate tropical and nirāyaṇa longitude. Long-term precession and catalogued stellar proper motions are included where relevant. The negligibly small nutation term is not included.
 
-Armilla can apply atmospheric refraction to apparent horizontal positions. Astrolabe converts an entered apparent horizon altitude to its corresponding geometric altitude using the selected temperature and pressure. The observer is modeled from geodetic latitude and longitude with Earth-shape parameters used for topocentric geometry.
+ASTRA can apply atmospheric refraction to apparent horizontal positions. Astrolabe converts an entered apparent horizon altitude to its corresponding geometric altitude using the selected temperature and pressure. The observer is modeled from geodetic latitude and longitude with Earth-shape parameters used for topocentric geometry.
 
 Astrotide computes lunisolar tide-generating acceleration in the local east, north, and up directions. These astronomical predictors describe forcing rather than local hydrodynamics directly; station-specific fitted coefficients capture the response represented in the available historical observations.
 
 ## Scope and Accuracy
 
-Armilla is intended for astronomy education, visualization, and conceptual study. Astrolabe is intended for exploratory analysis of possible historical stellar orientations. Astrotide is intended for experimental astronomical sea level prediction from station-specific historical data.
+ASTRA supports astronomy education, visualization, and conceptual study. Its modules also support exploratory analysis of possible historical stellar orientations and experimental astronomical sea level prediction from station-specific historical data.
 
-These modules do not replace high-precision ephemerides, observatory-grade astrometric software, navigation systems, official tide services, hazard-warning systems, archaeological evidence, or formal field analysis. Results should be independently verified before they are used outside education and exploration.
+ASTRA does not replace high-precision ephemerides, observatory-grade astrometric software, navigation systems, official tide services, hazard-warning systems, archaeological evidence, or formal field analysis. Results should be independently verified before they are used outside education and exploration.
 
 ## Author
 
